@@ -44,5 +44,17 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  }
+  },
+  "description": "LocalBizConnect is a marketplace platform that connects local businesses with nearby customers.",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kanika06213/LocalBizConnect.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kanika06213/LocalBizConnect/issues"
+  },
+  "homepage": "https://github.com/kanika06213/LocalBizConnect#readme"
 }
