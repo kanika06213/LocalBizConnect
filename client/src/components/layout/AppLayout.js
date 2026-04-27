@@ -1,15 +1,20 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
-import { useGetMe } from "@/lib/api";
+import { useGetMe, useLogout } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { ShoppingCart, LogOut, User as UserIcon, Calendar, Menu, Package, Store } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 export function AppLayout({ children }) {
     const { isAuthenticated, logout } = useAuth();
     const { data: user } = useGetMe({ query: { enabled: isAuthenticated } });
+    const logoutMutation = useLogout();
     const [location] = useLocation();
     const handleLogout = () => {
-        logout();
+        logoutMutation.mutate(undefined, {
+            onSettled: () => {
+                logout();
+            },
+        });
     };
     const navLinks = isAuthenticated
         ? [

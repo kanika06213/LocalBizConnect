@@ -12,17 +12,23 @@ import jwt from 'jsonwebtoken';
 
 export function protect(req, res, next) {
   const authHeader = req.headers['authorization'];
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return res.status(401).json({ message: 'Unauthorized' });
-    }
+  if (authHeader?.startsWith('Bearer ')) {
     const token = authHeader.slice(7);
     try {
       req.user = verifyToken(token);
-      next();
+      return next();
     } catch {
-      res.status(401).json({ message: 'Invalid or expired token' });
+      return res.status(401).json({ message: 'Invalid or expired token' });
     }
   }
+
+  if (req.session?.user) {
+    req.user = req.session.user;
+    return next();
+  }
+
+  return res.status(401).json({ message: 'Unauthorized' });
+}
 
 export function requireRole(...roles) {
   return (req, res, next) => {

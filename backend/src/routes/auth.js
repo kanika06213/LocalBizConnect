@@ -16,6 +16,7 @@ import { Router } from 'express';
     }
     const hashed = await bcrypt.hash(password, 10);
     const user = await User.create({ name, email, password: hashed, role: role || 'user' });
+    req.session.user = buildSessionUser(user);
     const token = signToken({ userId: user._id, email: user.email, role: user.role });
     res.status(201).json({
       user: { id: user._id, name: user.name, email: user.email, role: user.role },
@@ -34,6 +35,7 @@ import { Router } from 'express';
     const valid = await bcrypt.compare(password, user.password);
     if (!valid) return res.status(401).json({ message: 'Invalid credentials' });
 
+    req.session.user = buildSessionUser(user);
     const token = signToken({ userId: user._id, email: user.email, role: user.role });
     res.json({
       user: { id: user._id, name: user.name, email: user.email, role: user.role },
@@ -41,8 +43,11 @@ import { Router } from 'express';
     });
   });
 
-  router.post('/auth/logout', (_req, res) => {
-    res.json({ message: 'Logged out successfully' });
+  router.post('/auth/logout', (req, res) => {
+    req.session.destroy(() => {
+      res.clearCookie('localbizconnect.sid');
+      res.json({ message: 'Logged out successfully' });
+    });
   });
 
   router.get('/auth/me', protect, async (req, res) => {
@@ -50,6 +55,14 @@ import { Router } from 'express';
     if (!user) return res.status(404).json({ message: 'User not found' });
     res.json({ id: user._id, name: user.name, email: user.email, role: user.role });
   });
+
+  function buildSessionUser(user) {
+    return {
+      userId: String(user._id),
+      email: user.email,
+      role: user.role,
+    };
+  }
 
   export default router;
   
