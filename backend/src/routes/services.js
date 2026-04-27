@@ -1,7 +1,7 @@
 import { Router } from 'express';
   import { Booking } from '../models/Booking.js';
   import { Vendor } from '../models/Vendor.js';
-  import { protect } from '../lib/auth.js';
+  import { protect } from '../middleware/auth.js';
 
   const router = Router();
 

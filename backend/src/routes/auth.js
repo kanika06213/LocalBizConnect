@@ -1,7 +1,7 @@
 import { Router } from 'express';
   import bcrypt from 'bcryptjs';
   import { User } from '../models/User.js';
-  import { signToken, protect } from '../lib/auth.js';
+  import { signToken, protect } from '../middleware/auth.js';
 
   const router = Router();
 

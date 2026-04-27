@@ -49,11 +49,8 @@ export default function Admin() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     
-    // Dialog states
     const [bookingDialogOpen, setBookingDialogOpen] = useState(false);
     const [orderDialogOpen, setOrderDialogOpen] = useState(false);
-    
-    // Form states
     const [newBooking, setNewBooking] = useState({ userId: "", vendorId: "", date: "", time: "", description: "" });
     const [newOrder, setNewOrder] = useState({ userId: "", items: [], deliveryAddress: "", notes: "" });
 
@@ -236,7 +233,6 @@ export default function Admin() {
                     </TabsTrigger>
                 </TabsList>
 
-                {/* BOOKINGS TAB */}
                 <TabsContent value="bookings" className="space-y-4">
                     <div className="flex justify-between items-center">
                         <h2 className="text-xl font-semibold">All Bookings</h2>
@@ -344,7 +340,6 @@ export default function Admin() {
                     )}
                 </TabsContent>
 
-                {/* ORDERS TAB */}
                 <TabsContent value="orders" className="space-y-4">
                     <div className="flex justify-between items-center">
                         <h2 className="text-xl font-semibold">All Orders</h2>
@@ -438,7 +433,6 @@ export default function Admin() {
                     )}
                 </TabsContent>
 
-                {/* USERS TAB */}
                 <TabsContent value="users" className="space-y-4">
                     <h2 className="text-xl font-semibold">All Users</h2>
                     {users.length === 0 ? (
