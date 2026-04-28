@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { CATEGORIES } from '../lib/categories.js';
-import { formatVendor } from '../lib/formatters.js';
+import { CATEGORIES } from '../middleware/categories.js';
+import { formatVendor } from '../middleware/formatters.js';
 import { Vendor } from '../models/Vendor.js';
 
 const router = Router();

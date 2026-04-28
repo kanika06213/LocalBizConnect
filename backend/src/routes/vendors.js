@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { getCategoryMeta, getCategoryType } from '../lib/categories.js';
+import { getCategoryMeta, getCategoryType } from '../middleware/categories.js';
 import { requireRole, protect } from '../middleware/auth.js';
-import { formatVendor } from '../lib/formatters.js';
+import { formatVendor } from '../middleware/formatters.js';
 import { Product } from '../models/Product.js';
 import { Vendor } from '../models/Vendor.js';
 

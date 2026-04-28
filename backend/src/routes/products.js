@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { isProductCategory } from '../lib/categories.js';
+import { isProductCategory } from '../middleware/categories.js';
 import { requireRole, protect } from '../middleware/auth.js';
-import { formatProduct } from '../lib/formatters.js';
+import { formatProduct } from '../middleware/formatters.js';
 import { Product } from '../models/Product.js';
 import { Vendor } from '../models/Vendor.js';
 

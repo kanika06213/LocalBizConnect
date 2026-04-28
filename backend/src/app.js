@@ -7,6 +7,7 @@ import 'dotenv/config';
 import router from './routes/index.js';
 
 const app = express();
+const server = app; // For Socket.io attachment
 const SESSION_SECRET = process.env.SESSION_SECRET || process.env.JWT_SECRET || 'fallback_session_secret';
 
 app.use(cors({
